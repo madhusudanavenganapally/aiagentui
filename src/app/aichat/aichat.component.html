@@ -1,0 +1,33 @@
+<div class="chat-container">
+    <div class="messages-container">
+        <div *ngFor="let message of messages"
+             class="message"
+             [ngClass]="{'user-message': message.role === 'user', 'assistant-message': message.role === 'assistant'}">
+            <div class="message-content">
+                <div class="message-header">
+                    <span class="role">{{message.role === 'user' ? 'You' : 'AI Assistant'}}</span>
+                    <span class="timestamp">{{message.timestamp | date:'short'}}</span>
+                </div>
+                <div class="message-text">{{message.content}}</div>
+            </div>
+        </div>
+        <div *ngIf="isLoading" class="loading-indicator">
+            <div class="typing-indicator">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+    <div class="input-container">
+        <input type="text"
+               [(ngModel)]="newMessage"
+               (keyup.enter)="sendMessage()"
+               placeholder="Type your message..."
+               [disabled]="isLoading">
+        <button (click)="sendMessage()"
+                [disabled]="!newMessage.trim() || isLoading">
+            Send
+        </button>
+    </div>
+</div>
